@@ -6,7 +6,7 @@
   <title>TESTUDO — Japanese Training Wear</title>
   <meta name="description" content="TESTUDO — Japanese training wear. Turtle on the chest, your kanji on the back." />
   <!-- Security: only allow our own code + Google Fonts; no framing, no plugin content, forms may post only to the waitlist services below -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-C/oRJ2KT2FiFf9Cq586usuwFupVhUQfK3wYLf7eLRnQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://docs.google.com https://formspree.io; form-action 'self' https://docs.google.com https://formspree.io; object-src 'none'; base-uri 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fmqi+73E7x6I18OAh70SRyVHfeE7vSJuH8DWP1pnESQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://docs.google.com https://formspree.io; form-action 'self' https://docs.google.com https://formspree.io; object-src 'none'; base-uri 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -254,7 +254,8 @@
     .join > *:not(.join-bg) { position: relative; }
     .join .h2 { font-size: clamp(40px, 8vw, 80px); margin-bottom: 18px; }
     .join .body-text { max-width: 380px; margin: 0 auto 40px; }
-    .email-form { display: flex; max-width: 400px; margin: 0 auto; border-bottom: 1px solid var(--paper); }
+    .email-form { display: flex; flex-wrap: wrap; max-width: 400px; margin: 0 auto; border-bottom: 1px solid var(--paper); }
+    .email-form .meaning-input { flex-basis: 100%; border-bottom: 1px solid var(--mute); margin-bottom: 4px; }
     .email-form input {
       flex: 1; min-width: 0; background: transparent; border: 0; color: var(--paper);
       padding: 14px 0; font-family: inherit; font-size: 0.92rem; outline: none;
@@ -466,9 +467,10 @@
   <svg class="join-bg" viewBox="0 0 100 100" aria-hidden="true"><use href="#turtle"/></svg>
   <p class="eyebrow">Early Access</p>
   <h2 class="h2">Be first.</h2>
-  <p class="body-text">Drop your email. Get early access and a launch discount on your first order.</p>
+  <p class="body-text">Drop your email for first access to the 50-piece launch run. Tell us the meaning you want on your back — the most requested get added to the kanji lineup.</p>
   <form class="email-form" id="join-form" novalidate>
     <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" id="join-hp" tabindex="-1" autocomplete="off" /></label>
+    <input type="text" id="join-meaning" name="meaning" class="meaning-input" placeholder="A meaning you want (optional) — e.g. discipline" maxlength="80" autocomplete="off" aria-label="Meaning you want in kanji (optional)" />
     <input type="email" id="join-email" name="email" placeholder="your@email.com" required maxlength="254" autocomplete="email" aria-label="Email address" />
     <button type="submit">Join →</button>
   </form>
@@ -641,15 +643,16 @@
     lastSubmit = Date.now();
     say('join-status', 'Sending…');
     const meta = s.kanji ? `${s.kanji} / ${s.color}` : '';
+    const meaning = $('join-meaning').value.trim().slice(0, 80);
     try {
       if (ep.includes('formspree.io')) {
-        const r = await fetch(ep, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams({ email, design: meta }) });
+        const r = await fetch(ep, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams({ email, design: meta, meaning }) });
         if (!r.ok) throw new Error('status ' + r.status);
       } else {
         if (!/^entry\.\d+$/.test(CONFIG.GOOGLE_EMAIL_FIELD)) throw new Error('form field not set');
         await fetch(ep, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [CONFIG.GOOGLE_EMAIL_FIELD]: email }) });
       }
-      $('join-email').value = '';
+      $('join-email').value = ''; $('join-meaning').value = '';
       say('join-status', "You're on the list. Watch your inbox for the drop.");
     } catch (err) {
       say('join-status', 'Could not save right now — please try again later.');
