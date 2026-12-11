@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TESTUDO — Japanese Training Wear</title>
+  <meta name="description" content="TESTUDO — Japanese training wear. Turtle on the chest, your kanji on the back." />
+  <!-- Security: only allow our own code + Google Fonts; no framing, no plugin content, forms may post only to the waitlist services below -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-C/oRJ2KT2FiFf9Cq586usuwFupVhUQfK3wYLf7eLRnQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://docs.google.com https://formspree.io; form-action 'self' https://docs.google.com https://formspree.io; object-src 'none'; base-uri 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       TESTUDO — Monochrome (#080808 / #F5F4F0) + restrained red
+       Layout ratios follow the original site: centered hero,
+       1 : 1 concept & customizer, readable type scale.
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #080808;
+      --ink-2: #141414;
+      --paper: #F5F4F0;
+      --paper-2: #EAE8E2;
+      --mute: #8A8984;
+      --line-d: rgba(245,244,240,0.12);
+      --line-l: rgba(8,8,8,0.12);
+      --accent: #B3121B;           /* point accent only */
+      --pad-x: 48px;
+    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--ink); color: var(--paper);
+      font-family: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 400; line-height: 1.6;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font-family: inherit; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.32em;
+      text-transform: uppercase; color: var(--mute); margin-bottom: 14px;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--accent); }
+    .h2 {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 600; letter-spacing: -0.01em; line-height: 1;
+      text-transform: uppercase; margin-bottom: 22px;
+    }
+    .body-text { font-size: 0.95rem; font-weight: 300; color: var(--mute); line-height: 1.85; max-width: 440px; }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      padding: 18px var(--pad-x);
+      background: rgba(8,8,8,0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-d);
+    }
+    .logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+    .logo svg { width: 26px; height: 26px; fill: var(--paper); flex-shrink: 0; }
+    .logo-text { font-size: 1rem; font-weight: 600; letter-spacing: 0.32em; margin-right: -0.32em; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase;
+      text-decoration: none; color: var(--mute); transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--paper); }
+
+    /* ---------- HERO (centered) ---------- */
+    .hero {
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+      padding: 120px 24px 80px; position: relative; overflow: hidden;
+      border-bottom: 1px solid var(--line-d);
+    }
+    .hero-bg {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -52%);
+      width: min(70vw, 560px); aspect-ratio: 1; fill: rgba(245,244,240,0.05); pointer-events: none;
+    }
+    .hero > *:not(.hero-bg):not(.scroll-hint) { position: relative; }
+    .hero .eyebrow { margin-bottom: 18px; }
+    .hero-wordmark {
+      font-size: clamp(56px, 12vw, 136px);
+      font-weight: 700; letter-spacing: 0.02em; line-height: 0.9;
+      margin-bottom: 28px;
+    }
+    .hero-wordmark .dot { color: var(--accent); }
+    .hero-sub { font-size: clamp(14px, 1.6vw, 16px); font-weight: 300; color: var(--mute); max-width: 380px; line-height: 1.85; margin-bottom: 44px; }
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--mute); font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .scroll-line { width: 1px; height: 44px; background: linear-gradient(to bottom, var(--accent), transparent); animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:.25} 50%{opacity:.9} }
+
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      padding: 15px 40px;
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--paper);
+      background: var(--paper); color: var(--ink); transition: background .25s, color .25s, border-color .25s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: transparent; color: var(--paper); }
+    .btn .arrow { transition: transform .25s; }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn-ghost { background: transparent; color: var(--paper); border-color: var(--line-d); }
+    .btn-ghost:hover { border-color: var(--paper); }
+
+    /* ---------- CONCEPT (1 : 1) — light ---------- */
+    .concept {
+      background: var(--paper); color: var(--ink);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+      padding: 100px var(--pad-x);
+    }
+    .concept .eyebrow { color: #5E5D59; }
+    .concept .body-text { color: #4A4945; }
+    .concept-mark { display: flex; justify-content: center; }
+    .concept-mark svg { width: min(280px, 80%); aspect-ratio: 1; fill: var(--ink); }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 440px; border-top: 1px solid var(--line-l); margin-top: 32px; }
+    .pillar { padding: 16px 16px 0 0; }
+    .pillar + .pillar { padding-left: 16px; border-left: 1px solid var(--line-l); }
+    .pillar-k { font-family: 'Shippori Mincho', serif; font-size: 1.6rem; font-weight: 700; line-height: 1; }
+    .pillar-t { font-size: 0.62rem; letter-spacing: .2em; text-transform: uppercase; margin-top: 10px; color: #5E5D59; }
+
+    /* ---------- CUSTOMIZER (1 : 1) ---------- */
+    .customizer { padding: 100px var(--pad-x); border-bottom: 1px solid var(--line-d); }
+    .customizer-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1100px; margin: 0 auto; align-items: start; }
+    .step { margin-bottom: 30px; }
+    .step-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 13px; }
+    .step-label { font-size: 0.64rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--paper); }
+    .step-num { font-size: 0.64rem; letter-spacing: .2em; color: var(--accent); }
+
+    .tabs { display: flex; border: 1px solid var(--line-d); margin-bottom: 14px; }
+    .tab {
+      flex: 1; padding: 11px 6px; background: transparent; border: 0; color: var(--mute);
+      font-size: 0.68rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+      transition: color .25s, background .25s; white-space: nowrap;
+    }
+    .tab + .tab { border-left: 1px solid var(--line-d); }
+    .tab:hover { color: var(--paper); }
+    .tab.active { background: var(--paper); color: var(--ink); }
+
+    .kanji-grid { display: grid; gap: 1px; background: var(--line-d); border: 1px solid var(--line-d); }
+    .kanji-grid.hidden, .hidden { display: none !important; }
+    #grid-single { grid-template-columns: repeat(5, 1fr); }
+    #grid-niji, #grid-yoji { grid-template-columns: repeat(2, 1fr); }
+    .kanji-option {
+      background: var(--ink); padding: 16px 6px 18px; text-align: center; cursor: pointer;
+      transition: background .25s; position: relative;
+    }
+    .kanji-option:hover { background: var(--ink-2); }
+    .kanji-option.selected { background: var(--ink-2); }
+    .kanji-option.selected::after {
+      content: ""; position: absolute; left: 50%; bottom: 7px; width: 18px; height: 1px;
+      transform: translateX(-50%); background: var(--accent);
+    }
+    .ko-char { display: block; font-family: 'Shippori Mincho', 'Yu Mincho', serif; font-weight: 700; font-size: 1.8rem; line-height: 1; margin-bottom: 6px; }
+    .ko-char--sm { font-size: 1.15rem; letter-spacing: .06em; }
+    .ko-meaning { display: block; font-size: 0.56rem; letter-spacing: .12em; color: var(--mute); text-transform: uppercase; }
+
+    .quiz-lead { font-size: 0.8rem; color: var(--mute); line-height: 1.65; margin-bottom: 12px; }
+    .quiz, .quiz-result { border: 1px solid var(--line-d); padding: 20px 18px; }
+    .quiz-progress { font-size: 0.62rem; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .quiz-q { font-size: 0.98rem; line-height: 1.6; margin-bottom: 14px; color: var(--paper); }
+    .quiz-opts { display: grid; gap: 1px; background: var(--line-d); border: 1px solid var(--line-d); }
+    .quiz-opt { background: var(--ink); color: var(--paper); border: 0; text-align: left; padding: 13px 14px; font: inherit; font-size: 0.85rem; cursor: pointer; transition: background .25s; }
+    .quiz-opt:hover, .quiz-opt:focus-visible { background: var(--ink-2); }
+    .quiz-kanji { font-family: 'Shippori Mincho', 'Yu Mincho', serif; font-weight: 700; font-size: 2.6rem; letter-spacing: .08em; line-height: 1.1; margin-bottom: 6px; }
+    .quiz-meaning { font-size: 0.66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin-bottom: 12px; }
+    .quiz-why { font-size: 0.85rem; line-height: 1.7; color: var(--paper); margin-bottom: 16px; }
+    .quiz-retake { width: 100%; }
+    .quiz-or { margin-top: 4px; }
+    .quiz-pickrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-d); border: 1px solid var(--line-d); margin-bottom: 12px; }
+    .quiz-pick { background: var(--ink); color: var(--paper); border: 0; padding: 10px 4px; font-family: 'Shippori Mincho', 'Yu Mincho', serif; font-weight: 700; font-size: 0.95rem; letter-spacing: .06em; cursor: pointer; }
+    .quiz-pick:hover, .quiz-pick.selected { background: var(--ink-2); box-shadow: inset 0 -1px 0 var(--accent); }
+    .size-guide { margin-top: 10px; border: 1px solid var(--line-d); padding: 10px 14px; font-size: 0.75rem; }
+    .size-guide summary { cursor: pointer; letter-spacing: .14em; text-transform: uppercase; color: var(--paper); }
+    .size-guide table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .size-guide th, .size-guide td { padding: 6px 4px; border-bottom: 1px solid var(--line-d); text-align: left; white-space: nowrap; }
+    .size-guide th { color: var(--mute); font-weight: 500; }
+    .size-note { color: var(--mute); margin-top: 8px; line-height: 1.6; }
+
+    .toggle-row { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-d); }
+    .toggle-btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px; background: transparent; border: 0; color: var(--mute); cursor: pointer;
+      font-size: 0.72rem; letter-spacing: .14em; text-transform: uppercase; transition: color .25s, background .25s;
+    }
+    .toggle-btn + .toggle-btn { border-left: 1px solid var(--line-d); }
+    .toggle-btn.active { color: var(--paper); background: var(--ink-2); }
+    .swatch { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--mute); }
+    .swatch--w { background: var(--paper); } .swatch--b { background: #111; }
+
+    .item-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 16px; border: 1px solid var(--line-d);
+      font-size: 0.72rem; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .item-row span:last-child { font-size: 0.9rem; letter-spacing: .06em; }
+
+    .request-hint { font-size: 0.8rem; color: var(--mute); line-height: 1.65; margin-bottom: 12px; }
+    .request-textarea {
+      width: 100%; min-height: 92px; resize: vertical; background: transparent; color: var(--paper);
+      border: 1px solid var(--line-d); padding: 13px 14px; font-family: inherit; font-size: 0.85rem; outline: none;
+    }
+    .request-textarea::placeholder { color: var(--mute); }
+    .request-textarea:focus { border-color: var(--paper); }
+    .request-confirm { font-size: 0.74rem; color: var(--paper); margin-top: 10px; line-height: 1.6; }
+
+    .cart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .cart-row .btn { padding: 15px 16px; }
+    .fine { font-size: 0.66rem; letter-spacing: .08em; color: var(--mute); margin-top: 12px; line-height: 1.6; }
+
+    /* preview */
+    .customizer-right { position: sticky; top: 100px; }
+    .preview { background: var(--paper); color: var(--ink); padding: 28px 24px; }
+    .preview-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .preview-title { font-size: 0.64rem; letter-spacing: .28em; text-transform: uppercase; }
+    .view-tabs { display: flex; gap: 18px; }
+    .view-tab {
+      background: none; border: 0; cursor: pointer; padding: 4px 0;
+      font-size: 0.64rem; letter-spacing: .2em; text-transform: uppercase; color: #8F8E89;
+      border-bottom: 1px solid transparent; transition: color .25s, border-color .25s;
+    }
+    .view-tab.active { color: var(--ink); border-color: var(--accent); }
+    .stage { background: var(--paper-2); padding: 32px 0; display: flex; align-items: center; justify-content: center; }
+    .tshirt-wrap { position: relative; width: 100%; max-width: 240px; }
+    .tshirt-svg { width: 100%; display: block; }
+    .pv-front { position: absolute; top: 30%; left: 61.8%; transform: translate(-50%, -50%); width: 13%; }
+    .pv-front svg { width: 100%; display: block; }
+    .pv-back-kanji {
+      position: absolute; top: 15.5%; left: 50%; transform: translateX(-50%);
+      font-family: 'Shippori Mincho', 'Yu Mincho', serif; font-weight: 700;
+      font-size: 1.15rem; color: var(--ink);
+      writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .1em; line-height: 1;
+      transition: color .25s;
+    }
+    .preview-info { display: flex; justify-content: space-between; align-items: end; padding-top: 16px; margin-top: 18px; border-top: 1px solid var(--line-l); }
+    .preview-spec { font-size: 0.62rem; letter-spacing: .2em; text-transform: uppercase; color: #5E5D59; line-height: 2; }
+    .preview-price { font-size: 1.8rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1; }
+
+    /* ---------- JOIN (centered) ---------- */
+    .join { text-align: center; padding: 120px var(--pad-x); position: relative; overflow: hidden; }
+    .join-bg {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: min(60vw, 480px); aspect-ratio: 1; fill: rgba(245,244,240,0.04); pointer-events: none;
+    }
+    .join > *:not(.join-bg) { position: relative; }
+    .join .h2 { font-size: clamp(40px, 8vw, 80px); margin-bottom: 18px; }
+    .join .body-text { max-width: 380px; margin: 0 auto 40px; }
+    .email-form { display: flex; max-width: 400px; margin: 0 auto; border-bottom: 1px solid var(--paper); }
+    .email-form input {
+      flex: 1; min-width: 0; background: transparent; border: 0; color: var(--paper);
+      padding: 14px 0; font-family: inherit; font-size: 0.92rem; outline: none;
+    }
+    .email-form input::placeholder { color: var(--mute); }
+    .email-form button {
+      background: none; border: 0; color: var(--paper); cursor: pointer;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .join-note { font-size: 0.66rem; letter-spacing: .1em; color: var(--mute); margin-top: 14px; }
+    .join-status { font-size: 0.8rem; color: var(--paper); margin-top: 16px; min-height: 1.4em; }
+    .join-status a { color: var(--paper); }
+    .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .inline-msg { font-size: 0.74rem; color: var(--paper); margin-top: 10px; min-height: 1.2em; line-height: 1.6; }
+    .footer-links a[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      padding: 36px var(--pad-x); border-top: 1px solid var(--line-d);
+    }
+    .footer-links { display: flex; gap: 22px; list-style: none; }
+    .footer-links a, .footer-copy { font-size: 0.66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); text-decoration: none; }
+    .footer-links a:hover { color: var(--paper); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      :root { --pad-x: 20px; }
+      nav { padding: 14px var(--pad-x); }
+      .nav-links { display: none; }
+      .concept { grid-template-columns: 1fr; padding: 72px var(--pad-x); gap: 48px; }
+      .customizer { padding: 72px var(--pad-x); }
+      .customizer-inner { grid-template-columns: 1fr; gap: 48px; }
+      .customizer-right { position: static; }
+      .join { padding: 80px var(--pad-x); }
+      footer { flex-direction: column; gap: 18px; text-align: center; padding: 28px var(--pad-x); }
+    }
+    @media (max-width: 420px) {
+      #grid-single { grid-template-columns: repeat(3, 1fr); }
+      .tab { font-size: 0.6rem; letter-spacing: .04em; padding: 11px 2px; }
+      .cart-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TURTLE SVG DEFS (official logo: B / WINGED-T) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="turtle" viewBox="14 14 72 72">
+      <path d="M24.4 27.52 L75.6 27.52 L71.44 35.82 L28.56 35.82 Z"/>
+      <path d="M45.16 35.13 L54.84 35.13 L54.84 66.95 L50.0 72.48 L45.16 66.95 Z"/>
+      <path d="M21.64 37.2 L21.46 38.17 L21.32 39.13 L21.2 40.09 L21.11 41.03 L21.04 41.97 L21.01 42.9 L21.0 43.82 L21.02 44.73 L21.07 45.63 L21.14 46.52 L21.25 47.41 L21.38 48.28 L21.54 49.15 L21.73 50.01 L21.94 50.86 L22.19 51.7 L22.46 52.53 L22.76 53.36 L23.08 54.17 L23.44 54.98 L23.82 55.78 L24.23 56.57 L24.67 57.35 L25.14 58.13 L25.63 58.89 L26.15 59.65 L26.7 60.39 L27.28 61.13 L27.89 61.86 L28.52 62.59 L29.18 63.3 L29.87 64.0 L30.59 64.7 L31.33 65.39 L32.11 66.07 L32.91 66.74 L33.73 67.4 L34.59 68.05 L35.48 68.7 L36.39 69.33 L37.33 69.96 L38.3 70.58 L39.29 71.19 L40.32 71.79 L39.76 71.13 L39.21 70.47 L38.69 69.8 L38.18 69.13 L37.68 68.46 L37.2 67.79 L36.74 67.12 L36.29 66.44 L35.86 65.76 L35.44 65.08 L35.04 64.4 L34.66 63.71 L34.29 63.03 L33.93 62.34 L33.59 61.64 L33.27 60.95 L32.97 60.26 L32.67 59.56 L32.4 58.86 L32.14 58.16 L31.9 57.45 L31.67 56.74 L31.46 56.04 L31.26 55.33 L31.08 54.61 L30.91 53.9 L30.76 53.18 L30.63 52.46 L30.51 51.74 L30.41 51.02 L30.32 50.29 L30.25 49.56 L30.2 48.83 L30.16 48.1 L30.14 47.37 L30.13 46.63 L30.14 45.89 L30.16 45.15 L30.2 44.41 L30.25 43.66 L30.32 42.92 L30.41 42.17 L30.51 41.41 L30.63 40.66 Z"/>
+      <path d="M78.36 37.2 L78.54 38.17 L78.68 39.13 L78.8 40.09 L78.89 41.03 L78.96 41.97 L78.99 42.9 L79.0 43.82 L78.98 44.73 L78.93 45.63 L78.86 46.52 L78.75 47.41 L78.62 48.28 L78.46 49.15 L78.27 50.01 L78.06 50.86 L77.81 51.7 L77.54 52.53 L77.24 53.36 L76.92 54.17 L76.56 54.98 L76.18 55.78 L75.77 56.57 L75.33 57.35 L74.86 58.13 L74.37 58.89 L73.85 59.65 L73.3 60.39 L72.72 61.13 L72.11 61.86 L71.48 62.59 L70.82 63.3 L70.13 64.0 L69.41 64.7 L68.67 65.39 L67.89 66.07 L67.09 66.74 L66.27 67.4 L65.41 68.05 L64.52 68.7 L63.61 69.33 L62.67 69.96 L61.7 70.58 L60.71 71.19 L59.68 71.79 L60.24 71.13 L60.79 70.47 L61.31 69.8 L61.82 69.13 L62.32 68.46 L62.8 67.79 L63.26 67.12 L63.71 66.44 L64.14 65.76 L64.56 65.08 L64.96 64.4 L65.34 63.71 L65.71 63.03 L66.07 62.34 L66.41 61.64 L66.73 60.95 L67.03 60.26 L67.33 59.56 L67.6 58.86 L67.86 58.16 L68.1 57.45 L68.33 56.74 L68.54 56.04 L68.74 55.33 L68.92 54.61 L69.09 53.9 L69.24 53.18 L69.37 52.46 L69.49 51.74 L69.59 51.02 L69.68 50.29 L69.75 49.56 L69.8 48.83 L69.84 48.1 L69.86 47.37 L69.87 46.63 L69.86 45.89 L69.84 45.15 L69.8 44.41 L69.75 43.66 L69.68 42.92 L69.59 42.17 L69.49 41.41 L69.37 40.66 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav>
+  <a class="logo" href="#" aria-label="TESTUDO home">
+    <svg viewBox="0 0 100 100"><use href="#turtle"/></svg>
+    <span class="logo-text">TESTUDO</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#concept">Concept</a></li>
+    <li><a href="#customize">Customize</a></li>
+    <li><a href="#join">Early Access</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-bg" viewBox="0 0 100 100" aria-hidden="true"><use href="#turtle"/></svg>
+  <p class="eyebrow">Japanese Training Wear</p>
+  <h1 class="hero-wordmark">TESTUDO<span class="dot">.</span></h1>
+  <p class="hero-sub">The shell carries your discipline. The kanji carries your conviction. Wear both.</p>
+  <div><a href="#customize" class="btn">Design Yours <span class="arrow">→</span></a></div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept" id="concept">
+  <div class="concept-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#turtle"/></svg></div>
+  <div>
+    <p class="eyebrow">The Symbol</p>
+    <h2 class="h2">The shell<br />never breaks</h2>
+    <p class="body-text">In Japan, the turtle represents endurance, longevity, and relentless consistency. In Rome, Testudo was the unbreakable shield formation. It is not decoration — it is a declaration.<br /><br />The turtle lives on the chest. Your kanji lives on your back. Together they tell a story only you can wear.</p>
+    <div class="pillars">
+      <div class="pillar"><div class="pillar-k">忍</div><div class="pillar-t">Endure</div></div>
+      <div class="pillar"><div class="pillar-k">鍛</div><div class="pillar-t">Forge</div></div>
+      <div class="pillar"><div class="pillar-k">守</div><div class="pillar-t">Protect</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMIZER -->
+<section class="customizer" id="customize">
+  <div class="customizer-inner">
+    <div>
+      <p class="eyebrow">Design Your Own</p>
+      <h2 class="h2">Your kanji.<br />Your back.</h2>
+
+      <div class="step">
+        <div class="step-head"><p class="step-label">Find Your Kanji</p><span class="step-num">01</span></div>
+        <p class="quiz-lead">Pick a length. Answer 3 questions. We find the kanji for your back.</p>
+        <div class="tabs">
+          <button class="tab active" data-tab="1">One Kanji</button>
+          <button class="tab" data-tab="2">Two Kanji</button>
+          <button class="tab" data-tab="4">Four Kanji</button>
+        </div>
+        <div class="quiz" id="quiz">
+          <p class="quiz-progress" id="quiz-progress"></p>
+          <p class="quiz-q" id="quiz-q"></p>
+          <div class="quiz-opts" id="quiz-opts"></div>
+        </div>
+        <div class="quiz-result hidden" id="quiz-result">
+          <p class="quiz-progress">Your kanji</p>
+          <p class="quiz-kanji" id="res-kanji"></p>
+          <p class="quiz-meaning" id="res-meaning"></p>
+          <p class="quiz-why" id="res-why"></p>
+          <p class="quiz-progress quiz-or">Or choose it yourself</p>
+          <div class="quiz-pickrow" id="quiz-pickrow">
+            <button type="button" class="quiz-pick" data-pick="魂">魂</button>
+            <button type="button" class="quiz-pick" data-pick="鍛">鍛</button>
+            <button type="button" class="quiz-pick" data-pick="不屈">不屈</button>
+            <button type="button" class="quiz-pick" data-pick="覚悟">覚悟</button>
+            <button type="button" class="quiz-pick" data-pick="七転八起">七転八起</button>
+            <button type="button" class="quiz-pick" data-pick="粉骨砕身">粉骨砕身</button>
+          </div>
+          <button class="btn btn-ghost quiz-retake" data-action="retake">Retake the quiz</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><p class="step-label">Choose Color</p><span class="step-num">02</span></div>
+        <div class="toggle-row">
+          <button class="toggle-btn active" data-color="white"><span class="swatch swatch--w"></span>White</button>
+          <button class="toggle-btn" data-color="black"><span class="swatch swatch--b"></span>Black</button>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><p class="step-label">Item</p><span class="step-num">03</span></div>
+        <div class="item-row"><span>Short Sleeve Tee</span><span>¥4,980</span></div>
+        <details class="size-guide">
+          <summary>Size guide</summary>
+          <table>
+            <thead><tr><th>Size</th><th>Japan size</th><th>Chest width</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead>
+            <tbody>
+              <tr><td>S</td><td>M</td><td>49 cm / 19.3"</td><td>68 cm / 26.8"</td><td>44 cm</td><td>20 cm</td></tr>
+              <tr><td>M</td><td>L</td><td>52 cm / 20.5"</td><td>70 cm / 27.6"</td><td>47 cm</td><td>21 cm</td></tr>
+              <tr><td>L</td><td>XL</td><td>55 cm / 21.7"</td><td>72 cm / 28.3"</td><td>50 cm</td><td>22 cm</td></tr>
+              <tr><td>XL</td><td>XXL</td><td>58 cm / 22.8"</td><td>74 cm / 29.1"</td><td>53 cm</td><td>23 cm</td></tr>
+              <tr><td>XXL</td><td>XXXL</td><td>61 cm / 24.0"</td><td>76 cm / 29.9"</td><td>56 cm</td><td>24 cm</td></tr>
+            </tbody>
+          </table>
+          <p class="size-note">International sizing. Measured flat. Provisional: final measurements will be taken from the production sample and posted with model height and weight.</p>
+        </details>
+      </div>
+
+      <div class="cart-row">
+        <button class="btn" data-action="reserve">Reserve This Design <span class="arrow">→</span></button>
+        <a href="#join" class="btn btn-ghost">Early Access</a>
+      </div>
+      <p class="inline-msg" id="reserve-msg" role="status" aria-live="polite"></p>
+      <p class="fine">Turtle on chest · Kanji on back · Heavyweight cotton · Limited first run of 50 · Tax incl.</p>
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="customizer-right">
+      <div class="preview">
+        <div class="preview-top">
+          <span class="preview-title">Preview</span>
+          <div class="view-tabs">
+            <button class="view-tab active" data-view="front">Front</button>
+            <button class="view-tab" data-view="back">Back</button>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="tshirt-wrap">
+            <!-- Short sleeve tee: sleeves are part of the body path — no separate cuff blocks -->
+            <svg class="tshirt-svg" viewBox="0 0 300 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path id="shirt-body"
+                d="M112 14 Q150 38 188 14 L246 34 Q268 44 284 92 L292 118 L246 134 L238 120 L240 312 Q150 320 60 312 L62 120 L54 134 L8 118 L16 92 Q32 44 54 34 Z"
+                fill="#FBFAF7" stroke="rgba(8,8,8,0.16)" stroke-width="1" stroke-linejoin="round"/>
+              <path id="shirt-collar" d="M112 14 Q150 38 188 14 Q182 26 150 30 Q118 26 112 14 Z"
+                fill="#FBFAF7" stroke="rgba(8,8,8,0.16)" stroke-width="1" stroke-linejoin="round"/>
+            </svg>
+            <div class="pv-side pv-front" id="pv-front">
+              <svg viewBox="0 0 100 100"><use id="pv-turtle-use" href="#turtle" style="fill:#080808"/></svg>
+            </div>
+            <div class="pv-side pv-back-kanji hidden" id="pv-back">?</div>
+          </div>
+        </div>
+        <div class="preview-info">
+          <div class="preview-spec">
+            <span id="badge-item">Short Sleeve Tee</span><br />
+            <span id="badge-color">White</span> / <span id="badge-view">Front</span>
+          </div>
+          <div class="preview-price">¥4,980</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <svg class="join-bg" viewBox="0 0 100 100" aria-hidden="true"><use href="#turtle"/></svg>
+  <p class="eyebrow">Early Access</p>
+  <h2 class="h2">Be first.</h2>
+  <p class="body-text">Drop your email. Get early access and a launch discount on your first order.</p>
+  <form class="email-form" id="join-form" novalidate>
+    <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" id="join-hp" tabindex="-1" autocomplete="off" /></label>
+    <input type="email" id="join-email" name="email" placeholder="your@email.com" required maxlength="254" autocomplete="email" aria-label="Email address" />
+    <button type="submit">Join →</button>
+  </form>
+  <p class="join-status" id="join-status" role="status" aria-live="polite"></p>
+  <p class="join-note">No spam. Just drops. Your email is used only for TESTUDO launch news — unsubscribe anytime.</p>
+</section>
+
+<footer>
+  <a class="logo" href="#" aria-label="TESTUDO home">
+    <svg viewBox="0 0 100 100"><use href="#turtle"/></svg>
+    <span class="logo-text">TESTUDO</span>
+  </a>
+  <p class="footer-copy">© 2026 TESTUDO · Designed in Japan</p>
+  <ul class="footer-links">
+    <li><a id="link-instagram" aria-disabled="true">Instagram</a></li>
+    <li><a id="link-tiktok" aria-disabled="true">TikTok</a></li>
+    <li><a id="link-contact" aria-disabled="true">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  /* ===== SITE CONFIG — fill these in when ready ===== */
+  const CONFIG = {
+    // Waitlist storage. Leave '' until set up. Supported:
+    //  - Formspree: 'https://formspree.io/f/XXXXXXX'
+    //  - Google Form: 'https://docs.google.com/forms/d/e/FORM_ID/formResponse' (+ set GOOGLE_EMAIL_FIELD)
+    WAITLIST_ENDPOINT: '',
+    GOOGLE_EMAIL_FIELD: '',          // e.g. 'entry.123456789'
+    // Only link handles you actually own. Unowned handles stay disabled.
+    INSTAGRAM: 'https://www.instagram.com/testudo.wear/', // e.g. 'https://www.instagram.com/testudo.wear/'
+    TIKTOK: 'https://www.tiktok.com/@testudo.wear', // e.g. 'https://www.tiktok.com/@testudo.wear'
+    CONTACT_EMAIL: ''                // a brand address, never a personal one
+  };
+
+  const s = { kanji: '', item: 'Short Sleeve Tee', price: '¥4,980', color: 'white' };
+  const SHIRT = {
+    white: { fill: '#FBFAF7', stroke: 'rgba(8,8,8,0.16)', ink: '#080808' },
+    black: { fill: '#111111', stroke: 'rgba(245,244,240,0.14)', ink: '#F5F4F0' }
+  };
+  const $ = id => document.getElementById(id);
+  const say = (id, text) => { $(id).textContent = text; };   // textContent only — never innerHTML
+
+  /* ---- kanji quiz: pick a length, answer 3 questions (1-4 pts each), total 3-12 ----
+     total <= 7 -> the steady kanji (keeps going), total >= 8 -> the driving kanji (pushes hard) */
+  const KANJI = {
+    '1': [{ k: '魂', en: 'Soul', why: 'You train quietly and keep showing up. You carry the reason you train, not the numbers.' },
+          { k: '鍛', en: 'Forge', why: 'You stack the work, rep by rep, and rebuild yourself. Struck again and again, and stronger every time.' }],
+    '2': [{ k: '不屈', en: 'Unbroken', why: 'When it gets hard, you bend but you come back. Slow, maybe, but you never disappear.' },
+          { k: '覚悟', en: 'Resolve', why: 'Once you decide, you finish. You made up your mind on day one.' }],
+    '4': [{ k: '七転八起', en: 'Fall seven, rise eight', why: 'You miss weeks, you fall off, and you always come back. You win by getting up more times than you fall.' },
+          { k: '粉骨砕身', en: 'Give your all', why: 'You leave everything on the floor, every session. Nothing held back.' }]
+  };
+  const QUESTIONS = [
+    { q: 'Q1. What does good training look like to you?', a: ['A little every day, for years', 'Keeping my own pace', 'Finishing every set I planned', 'Breaking my limit every time'] },
+    { q: 'Q2. When a hard stretch hits, you…', a: ['Take a break, then come back', 'Train lighter, but keep showing up', 'Grit my teeth and keep going', 'Push even harder'] },
+    { q: 'Q3. Three months from now, you want to be…', a: ['Still showing up', 'A little different than today', 'Done with the goal I set', 'Someone else entirely'] }
+  ];
+  const quiz = { len: '1', step: 0, score: 0 };
+  const ALL_KANJI = Object.values(KANJI).flat();
+
+  function choose(kanji) {
+    const r = ALL_KANJI.find(x => x.k === kanji);
+    if (!r) return;
+    say('res-kanji', r.k); say('res-meaning', r.en); say('res-why', 'Your pick. ' + r.why);
+    document.querySelectorAll('.quiz-pick').forEach(b => b.classList.toggle('selected', b.dataset.pick === kanji));
+    setKanji(r.k);
+  }
+
+  function setKanji(kanji) {
+    s.kanji = kanji;
+    const back = $('pv-back');
+    back.textContent = kanji || '?';
+    const len = kanji.length;
+    back.style.fontSize = len === 4 ? '0.72rem' : len === 2 ? '0.95rem' : '';
+    say('reserve-msg', '');
+  }
+
+  function renderQuestion() {
+    const item = QUESTIONS[quiz.step];
+    say('quiz-progress', `${{'1':'One','2':'Two','4':'Four'}[quiz.len]} Kanji · Question ${quiz.step + 1} / ${QUESTIONS.length}`);
+    say('quiz-q', item.q);
+    const box = $('quiz-opts');
+    box.replaceChildren();
+    item.a.forEach((label, i) => {
+      const b = document.createElement('button');
+      b.className = 'quiz-opt'; b.type = 'button';
+      b.dataset.answer = String(i + 1);
+      b.textContent = label;
+      box.append(b);
+    });
+  }
+
+  function startQuiz(len) {
+    if (!KANJI[len]) return;
+    quiz.len = len; quiz.step = 0; quiz.score = 0;
+    $('quiz').classList.remove('hidden');
+    $('quiz-result').classList.add('hidden');
+    setKanji('');
+    renderQuestion();
+  }
+
+  function answer(points) {
+    const p = Number(points);
+    if (!(p >= 1 && p <= 4)) return;
+    quiz.score += p; quiz.step += 1;
+    if (quiz.step < QUESTIONS.length) { renderQuestion(); return; }
+    const r = KANJI[quiz.len][quiz.score <= 7 ? 0 : 1];
+    say('res-kanji', r.k); say('res-meaning', r.en); say('res-why', r.why);
+    $('quiz').classList.add('hidden');
+    $('quiz-result').classList.remove('hidden');
+    document.querySelectorAll('.quiz-pick').forEach(b => b.classList.toggle('selected', b.dataset.pick === r.k));
+    setKanji(r.k);
+    showView('back', document.querySelector('.view-tab[data-view="back"]'));
+  }
+
+  function switchTab(el, len) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    startQuiz(len);
+  }
+
+  function showView(view, el) {
+    document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    $('pv-front').classList.toggle('hidden', view !== 'front');
+    $('pv-back').classList.toggle('hidden', view !== 'back');
+    $('badge-view').textContent = view === 'front' ? 'Front' : 'Back';
+  }
+
+  function setColor(el, color) {
+    if (!SHIRT[color]) return;
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    s.color = color;
+    const c = SHIRT[color];
+    ['shirt-body','shirt-collar'].forEach(id => { const p = $(id); p.setAttribute('fill', c.fill); p.setAttribute('stroke', c.stroke); });
+    $('pv-turtle-use').style.fill = c.ink;
+    $('pv-back').style.color = c.ink;
+    $('badge-color').textContent = color === 'black' ? 'Black' : 'White';
+  }
+
+  function reserve() {
+    if (!s.kanji) { say('reserve-msg', 'Answer the 3 questions first.'); return; }
+    say('reserve-msg', `Saved: ${s.kanji} · ${s.color === 'black' ? 'Black' : 'White'} · ${s.price}. Sales open soon — join Early Access to get first pick.`);
+    $('join').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ---- waitlist ---- */
+  const EMAIL_RE = /^[^\s@<>"']{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}$/;
+  let lastSubmit = 0;
+  async function joinWaitlist(e) {
+    e.preventDefault();
+    if ($('join-hp').value) return;                                  // bot honeypot
+    if (Date.now() - lastSubmit < 8000) { say('join-status', 'Please wait a moment.'); return; }
+    const email = $('join-email').value.trim();
+    if (!EMAIL_RE.test(email)) { say('join-status', 'Please enter a valid email address.'); return; }
+    const ep = CONFIG.WAITLIST_ENDPOINT;
+    const okHost = /^https:\/\/(formspree\.io\/f\/[A-Za-z0-9]+|docs\.google\.com\/forms\/d\/e\/[A-Za-z0-9_-]+\/formResponse)$/.test(ep);
+    if (!okHost) {
+      // Not configured yet: be honest — do NOT pretend the email was saved.
+      if (CONFIG.INSTAGRAM) {
+        $('join-status').textContent = 'Waitlist opens soon. For now, follow us on ';
+        const a = document.createElement('a'); a.href = CONFIG.INSTAGRAM; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Instagram';
+        $('join-status').append(a, ' for the drop.');
+      } else {
+        say('join-status', 'Waitlist opens soon — check back shortly.');
+      }
+      return;
+    }
+    lastSubmit = Date.now();
+    say('join-status', 'Sending…');
+    const meta = s.kanji ? `${s.kanji} / ${s.color}` : '';
+    try {
+      if (ep.includes('formspree.io')) {
+        const r = await fetch(ep, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new URLSearchParams({ email, design: meta }) });
+        if (!r.ok) throw new Error('status ' + r.status);
+      } else {
+        if (!/^entry\.\d+$/.test(CONFIG.GOOGLE_EMAIL_FIELD)) throw new Error('form field not set');
+        await fetch(ep, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [CONFIG.GOOGLE_EMAIL_FIELD]: email }) });
+      }
+      $('join-email').value = '';
+      say('join-status', "You're on the list. Watch your inbox for the drop.");
+    } catch (err) {
+      say('join-status', 'Could not save right now — please try again later.');
+    }
+  }
+
+  /* ---- wiring (no inline handlers, so the CSP can block injected scripts) ---- */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab],[data-answer],[data-pick],[data-color],[data-view],[data-action]');
+    if (!t) return;
+    if (t.dataset.tab) switchTab(t, t.dataset.tab);
+    else if (t.dataset.answer) answer(t.dataset.answer);
+    else if (t.dataset.pick) choose(t.dataset.pick);
+    else if (t.dataset.color) setColor(t, t.dataset.color);
+    else if (t.dataset.view) showView(t.dataset.view, t);
+    else if (t.dataset.action === 'retake') startQuiz(quiz.len);
+    else if (t.dataset.action === 'reserve') reserve();
+  });
+  $('join-form').addEventListener('submit', joinWaitlist);
+  startQuiz('1');
+
+  function enableLink(id, href) {
+    const a = $(id);
+    if (!href) return;
+    if (!/^(https:\/\/|mailto:)/.test(href)) return;
+    a.href = href; a.removeAttribute('aria-disabled');
+    if (href.startsWith('https://')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  }
+  enableLink('link-instagram', CONFIG.INSTAGRAM);
+  enableLink('link-tiktok', CONFIG.TIKTOK);
+  enableLink('link-contact', CONFIG.CONTACT_EMAIL ? 'mailto:' + CONFIG.CONTACT_EMAIL : '');
+</script>
+</body>
+</html>
